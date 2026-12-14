@@ -6,7 +6,7 @@
 <title>Jessica &amp; Stuart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Caveat:wght@500;600;700&family=EB+Garamond:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Caveat:wght@500;600;700&family=Fredoka:wght@600;700&family=EB+Garamond:wght@400;500;600&display=swap">
 <style>
   :root {
     --paper: #F4EEDD;
@@ -14,6 +14,7 @@
     --ink: #2E2720;
     --ink-muted: #6B6153;
     --green: #3C6B4A;
+    --purple: #6B4FB3;
     --line: #DED1AE;
   }
 
@@ -24,6 +25,7 @@
       --ink: #F1E9D8;
       --ink-muted: #B6AB95;
       --green: #6FAE82;
+      --purple: #B39DDB;
       --line: #3A3122;
     }
   }
@@ -33,6 +35,7 @@
     --ink: #F1E9D8;
     --ink-muted: #B6AB95;
     --green: #6FAE82;
+    --purple: #B39DDB;
     --line: #3A3122;
   }
 
@@ -60,8 +63,10 @@
   }
 
   .heading {
-    font-size: 0.92rem;
-    letter-spacing: 0.32em;
+    font-family: 'Fredoka', 'EB Garamond', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink);
     margin: 0;
@@ -77,6 +82,7 @@
     color: var(--ink);
     margin: 8px 0 0;
     letter-spacing: 0.01em;
+    text-wrap: balance;
   }
   .names .and {
     font-size: 0.55em;
@@ -96,7 +102,7 @@
     margin-top: 8px;
   }
 
-  .table-art { width: 78%; max-width: 280px; height: auto; margin-block: 24px 16px; }
+  .emblem { width: 56%; max-width: 220px; height: auto; margin-block: 24px 16px; }
 
   .venue {
     font-size: 0.86rem;
@@ -273,7 +279,7 @@
 <div class="page">
 
   <div class="card">
-    <p class="heading">Save&nbsp;&nbsp;&nbsp;the&nbsp;&nbsp;&nbsp;Date</p>
+    <p class="heading">Save the Date</p>
 
     <svg class="lights ink" viewBox="0 0 600 90" fill="none" aria-hidden="true">
       <path d="M8 48 C 120 20, 200 62, 300 34 C 400 8, 480 50, 592 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -303,30 +309,12 @@
     <h1 class="names">Jessica <span class="and">and</span> Stuart</h1>
     <p class="date-script">08.21.2027</p>
 
-    <svg class="table-art" viewBox="0 0 400 230" fill="none" aria-hidden="true">
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M58 86 Q 200 58 342 86"/>
-        <path d="M50 92 L48 150 Q60 158 72 150 Q84 160 96 150 Q108 160 120 150 Q132 160 144 150 Q156 160 168 150 Q180 160 192 150 Q204 160 216 150 Q228 160 240 150 Q252 160 264 150 Q276 160 288 150 Q300 160 312 150 Q324 160 336 150 L350 92"/>
-      </g>
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M65 150 L63 206 M85 150 L87 206 M63 150 Q75 134 87 150"/>
-        <path d="M315 150 L313 206 M335 150 L337 206 M313 150 Q325 134 337 150"/>
-        <path d="M135 72 Q140 44 145 72"/>
-        <path d="M255 72 Q260 44 265 72"/>
-      </g>
-      <g stroke="currentColor" stroke-width="1.6">
-        <ellipse cx="110" cy="104" rx="20" ry="7"/>
-        <ellipse cx="290" cy="104" rx="20" ry="7"/>
-      </g>
-      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-        <ellipse cx="200" cy="80" rx="17" ry="5"/>
-        <path d="M191 76 q-4 -9 1 -14"/>
-        <path d="M200 74 q0 -11 0 -15"/>
-        <path d="M209 76 q4 -9 -1 -14"/>
-        <circle cx="192" cy="60" r="3"/>
-        <circle cx="200" cy="56" r="3"/>
-        <circle cx="208" cy="60" r="3"/>
-      </g>
+    <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M22 192 L22 72 Q22 14 100 14 Q178 14 178 72 L178 192 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M22 192 L22 140 Q100 98 178 140 L178 192 Z" fill="var(--green)"/>
+      <rect x="97" y="42" width="6" height="100" rx="3" fill="currentColor"/>
+      <path d="M103 42 L144 58 L103 74 Z" fill="var(--purple)"/>
+      <circle cx="146" cy="178" r="9" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
     </svg>
 
     <p class="venue">Rosedale Golf Club<br/>Toronto, Ontario</p>
@@ -371,7 +359,7 @@
 
   <section aria-labelledby="note-title">
     <h2 class="section-title" id="note-title">Say Hello</h2>
-    <p class="note-intro" id="rsvp-intro">There's no need to RSVP yet &mdash; that will come later, by hand-written invitation. In the meantime, help us get your mailing address right, and leave a note if you'd like.</p>
+    <p class="note-intro" id="rsvp-intro">There's no need to RSVP yet &mdash; that will come later. In the meantime, help us get your mailing address right, and leave a note if you'd like &mdash; hi!</p>
 
     <form class="rsvp-form" id="rsvp-form">
       <div class="field">

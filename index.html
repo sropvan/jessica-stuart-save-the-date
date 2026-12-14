@@ -14,7 +14,6 @@
     --ink: #2E2720;
     --ink-muted: #6B6153;
     --green: #3C6B4A;
-    --purple: #9B86C9;
     --line: #DED1AE;
   }
 
@@ -25,7 +24,6 @@
       --ink: #F1E9D8;
       --ink-muted: #B6AB95;
       --green: #6FAE82;
-      --purple: #BBA7E6;
       --line: #3A3122;
     }
   }
@@ -35,7 +33,6 @@
     --ink: #F1E9D8;
     --ink-muted: #B6AB95;
     --green: #6FAE82;
-    --purple: #BBA7E6;
     --line: #3A3122;
   }
 
@@ -59,10 +56,7 @@
 
   .card {
     text-align: center;
-    background: var(--paper-raised);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 40px 26px 34px;
+    padding: 48px 24px 32px;
   }
 
   .heading {
@@ -73,7 +67,7 @@
     margin: 0;
   }
 
-  .lights { width: 100%; height: auto; margin-block: 18px 6px; display: block; }
+  .lights { width: 100%; height: auto; margin-block: 16px 8px; display: block; }
 
   .names {
     font-family: 'Mrs Saint Delafield', cursive;
@@ -86,8 +80,12 @@
   }
   .names .and {
     font-size: 0.55em;
-    color: var(--green);
+    color: var(--ink);
     padding-inline: 0.2em;
+    display: inline-block;
+    position: relative;
+    top: 0.12em;
+    transform: rotate(-3deg);
   }
 
   .date-script {
@@ -95,10 +93,10 @@
     font-weight: 600;
     font-size: clamp(1.6rem, 6vw, 2.1rem);
     color: var(--ink);
-    margin-top: 6px;
+    margin-top: 8px;
   }
 
-  .table-art { width: 78%; max-width: 280px; height: auto; margin-block: 22px 16px; }
+  .table-art { width: 78%; max-width: 280px; height: auto; margin-block: 24px 16px; }
 
   .venue {
     font-size: 0.86rem;
@@ -115,11 +113,11 @@
     font-size: 1.02rem;
     color: var(--ink-muted);
     max-width: 32ch;
-    margin: 18px auto 0;
+    margin: 16px auto 0;
   }
 
   .invite-note {
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 0.82rem;
     color: var(--ink-muted);
   }
@@ -127,7 +125,7 @@
   /* ---------- Section shell ---------- */
 
   section {
-    padding-block: 30px;
+    padding-block: 32px;
     border-top: 1px solid var(--line);
     text-align: center;
   }
@@ -151,18 +149,19 @@
   /* ---------- Countdown ---------- */
 
   .countdown-stat .num {
-    font-family: 'Caveat', cursive;
-    font-weight: 700;
-    font-size: clamp(3rem, 14vw, 4.2rem);
-    color: var(--green);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    color: var(--ink);
     line-height: 1;
     display: block;
   }
   .countdown-stat .unit {
-    font-size: 0.86rem;
-    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--green);
   }
 
   /* ---------- Details ---------- */
@@ -228,10 +227,10 @@
   }
   .field textarea { resize: vertical; min-height: 66px; }
   .field input:focus-visible,
-  .field textarea:focus-visible { outline: 2px solid var(--purple); outline-offset: 1px; }
+  .field textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 
   .rsvp-status { font-size: 0.86rem; min-height: 1.2em; }
-  .rsvp-status.error { color: var(--purple); }
+  .rsvp-status.error { color: var(--ink); font-style: italic; }
 
   .btn {
     display: inline-flex;
@@ -251,11 +250,11 @@
     align-self: flex-start;
   }
   .btn:hover { opacity: 0.9; }
-  .btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
   /* ---------- Footer ---------- */
 
-  footer { padding-top: 36px; text-align: center; }
+  footer { padding-top: 32px; text-align: center; }
   footer .thanks {
     font-family: 'Mrs Saint Delafield', cursive;
     font-size: 1.8rem;
@@ -305,28 +304,29 @@
     <p class="date-script">08.21.2027</p>
 
     <svg class="table-art" viewBox="0 0 400 230" fill="none" aria-hidden="true">
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ink">
-        <path d="M58 86 Q 200 58 342 86" fill="none"/>
-        <path d="M50 92 L48 150 Q 60 158 72 150 Q 84 160 96 150 Q 108 160 120 150 Q 132 160 144 150 Q 144 150 150 150 L200 96 L250 150 Q 256 150 256 150 Q 268 160 280 150 Q 292 160 304 150 Q 316 160 328 150 Q 340 158 352 150 L350 92" fill="none"/>
-        <path d="M60 150 L55 196 M110 150 L105 198 M200 150 L198 202 M290 150 L295 198 M345 150 L350 196" opacity="0.0"/>
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 86 Q 200 58 342 86"/>
+        <path d="M50 92 L48 150 Q60 158 72 150 Q84 160 96 150 Q108 160 120 150 Q132 160 144 150 Q156 160 168 150 Q180 160 192 150 Q204 160 216 150 Q228 160 240 150 Q252 160 264 150 Q276 160 288 150 Q300 160 312 150 Q324 160 336 150 L350 92"/>
       </g>
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" class="ink" opacity="0.85">
-        <path d="M30 60 L30 150 M30 60 Q 40 54 50 60" />
-        <path d="M370 60 L370 150 M370 60 Q 360 54 350 60" />
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M65 150 L63 206 M85 150 L87 206 M63 150 Q75 134 87 150"/>
+        <path d="M315 150 L313 206 M335 150 L337 206 M313 150 Q325 134 337 150"/>
+        <path d="M135 72 Q140 44 145 72"/>
+        <path d="M255 72 Q260 44 265 72"/>
       </g>
-      <g stroke="currentColor" stroke-width="1.6" fill="none" class="ink">
+      <g stroke="currentColor" stroke-width="1.6">
         <ellipse cx="110" cy="104" rx="20" ry="7"/>
         <ellipse cx="290" cy="104" rx="20" ry="7"/>
-        <rect x="183" y="56" width="10" height="34" rx="3"/>
-        <path d="M183 56 Q 188 46 193 56"/>
       </g>
-      <g stroke="currentColor" stroke-width="1.6" fill="none" class="ink">
-        <path d="M205 66 Q 200 50 205 36" />
-        <path d="M205 36 Q 196 42 200 50"/>
+      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <ellipse cx="200" cy="80" rx="17" ry="5"/>
+        <path d="M191 76 q-4 -9 1 -14"/>
+        <path d="M200 74 q0 -11 0 -15"/>
+        <path d="M209 76 q4 -9 -1 -14"/>
+        <circle cx="192" cy="60" r="3"/>
+        <circle cx="200" cy="56" r="3"/>
+        <circle cx="208" cy="60" r="3"/>
       </g>
-      <circle cx="202" cy="34" r="4" fill="var(--purple)" stroke="none"/>
-      <circle cx="212" cy="42" r="3.4" fill="var(--purple)" stroke="none"/>
-      <circle cx="196" cy="46" r="3" fill="var(--green)" stroke="none"/>
     </svg>
 
     <p class="venue">Rosedale Golf Club<br/>Toronto, Ontario</p>

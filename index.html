@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Jessica &amp; Stuart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #F7F5EF;
+    --fg: #0E1410;
+    --fg-muted: #4C5A4F;
+    --accent: #2E5B3E;
+    --violet: #7C63B3;
+    --line: #DAD6C8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1510;
+      --fg: #F3F0E6;
+      --fg-muted: #AAB6A8;
+      --accent: #5B9E72;
+      --violet: #A997D9;
+      --line: #223229;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1510;
+    --fg: #F3F0E6;
+    --fg-muted: #AAB6A8;
+    --accent: #5B9E72;
+    --violet: #A997D9;
+    --line: #223229;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    padding-inline: 24px;
+    padding-block: max(40px, env(safe-area-inset-top, 0px)) max(56px, env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  h1, h2, .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    font-weight: 600;
+    margin: 0 0 18px;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero { padding-block: 0 32px; }
+
+  .flag-mark { width: 26px; height: 38px; display: block; margin-bottom: 20px; }
+
+  .names {
+    font-size: clamp(2.8rem, 12vw, 4.8rem);
+    line-height: 0.98;
+    color: var(--fg);
+  }
+  .names .amp {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    padding-inline: 0.05em;
+  }
+
+  .intimate-line {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: var(--fg-muted);
+    max-width: 34ch;
+    margin-top: 14px;
+  }
+
+  .date-line {
+    font-family: 'Archivo', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin-top: 18px;
+  }
+
+  .venue-line {
+    margin-top: 6px;
+    color: var(--fg-muted);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .invite-note {
+    margin-top: 20px;
+    font-size: 0.86rem;
+    color: var(--fg-muted);
+  }
+
+  /* ---------- Section shell ---------- */
+
+  section {
+    padding-block: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    color: var(--fg);
+    margin-bottom: 20px;
+  }
+
+  /* ---------- Countdown ---------- */
+
+  .countdown-band {
+    background: var(--fg);
+    border-top: none;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    padding-block: 40px;
+  }
+  .countdown-band .eyebrow,
+  .countdown-band .countdown-stat .num,
+  .countdown-band .countdown-stat .unit {
+    color: var(--bg);
+  }
+
+  .countdown-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .countdown-stat .num {
+    font-family: 'Archivo', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 11vw, 4rem);
+    color: var(--fg);
+    line-height: 1;
+  }
+
+  .countdown-stat .unit {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    font-weight: 600;
+  }
+
+  /* ---------- Details ---------- */
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .detail-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .detail-row svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: var(--accent);
+  }
+
+  .detail-row .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .detail-row .value {
+    font-size: 1.02rem;
+    color: var(--fg);
+  }
+
+  .detail-row .value .sub {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--fg-muted);
+    margin-top: 2px;
+  }
+
+  /* ---------- Note form ---------- */
+
+  .note-intro {
+    margin: 0 0 22px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fg-muted);
+    max-width: 48ch;
+  }
+
+  .rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 440px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+    margin-bottom: 6px;
+  }
+
+  .field input[type="text"],
+  .field textarea {
+    width: 100%;
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.98rem;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 11px 13px;
+  }
+  .field textarea { resize: vertical; min-height: 68px; }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 1px;
+  }
+
+  .rsvp-status {
+    font-size: 0.86rem;
+    min-height: 1.2em;
+  }
+  .rsvp-status.error { color: var(--violet); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+  .btn[disabled] { opacity: 0.5; cursor: default; }
+
+  /* ---------- Footer ---------- */
+
+  footer { padding-top: 40px; }
+
+  footer .thanks {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--fg);
+  }
+
+  footer .initials {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <svg class="flag-mark" viewBox="0 0 26 38" fill="none" aria-hidden="true">
+      <rect x="11" y="0" width="2" height="38" fill="var(--fg)"/>
+      <path d="M13 2 L26 9 L13 16 Z" fill="var(--accent)"/>
+    </svg>
+
+    <p class="eyebrow">With our friends and families</p>
+    <h1 class="names">Jessica <span class="amp">&amp;</span> Stuart</h1>
+    <p class="intimate-line">An intimate celebration, kept close to the people we love most.</p>
+
+    <p class="date-line">August 21, 2027</p>
+    <p class="venue-line">Rosedale Golf Club &middot; Toronto, Ontario</p>
+    <p class="invite-note">Formal invitation and details to follow</p>
+  </div>
+
+  <section class="countdown-band" aria-labelledby="countdown-title">
+    <p class="eyebrow" id="countdown-title">Countdown</p>
+    <div class="countdown-stat">
+      <span class="num" id="cd-days">0</span>
+      <span class="unit">Days to&nbsp;go</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="details-title">
+    <h2 class="section-title" id="details-title">The Details</h2>
+    <div class="details">
+      <div class="detail-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <div>
+          <div class="label">When</div>
+          <div class="value">Saturday, August 21, 2027<span class="sub">Ceremony &amp; reception &mdash; time on the invitation</span></div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <div>
+          <div class="label">Where</div>
+          <div class="value">Rosedale Golf Club<span class="sub">Toronto, Ontario</span></div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>
+        <div>
+          <div class="label">What's next</div>
+          <div class="value">A formal invitation with RSVP &amp; accommodation details follows closer to the date</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="note-title">
+    <h2 class="section-title" id="note-title">Say Hello</h2>
+    <p class="note-intro" id="rsvp-intro">There's no need to RSVP yet &mdash; that will come later, by hand-written invitation. In the meantime, help us get your mailing address right, and leave a note if you'd like.</p>
+
+    <form class="rsvp-form" id="rsvp-form">
+      <div class="field">
+        <label for="rsvp-name">Name (optional)</label>
+        <input type="text" id="rsvp-name" name="name" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="rsvp-address">Mailing address</label>
+        <textarea id="rsvp-address" name="address" autocomplete="street-address" placeholder="Street, city, province/state, postal code" required></textarea>
+      </div>
+      <div class="field">
+        <label for="rsvp-note">Note (optional)</label>
+        <textarea id="rsvp-note" name="note"></textarea>
+      </div>
+      <button type="submit" class="btn" id="rsvp-submit">Send</button>
+      <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p class="thanks">We can't wait to celebrate with you</p>
+    <p class="initials">J + S &nbsp;&middot;&nbsp; 08.21.2027</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var target = new Date("2027-08-21T00:00:00-04:00").getTime();
+    var $d = document.getElementById('cd-days');
+
+    function update() {
+      var diff = target - Date.now();
+      var days = Math.max(0, Math.ceil(diff / 86400000));
+      $d.textContent = days;
+    }
+
+    update();
+    setInterval(update, 60000);
+  })();
+
+  (function () {
+    var form = document.getElementById('rsvp-form');
+    var statusEl = document.getElementById('rsvp-status');
+    var introEl = document.getElementById('rsvp-intro');
+
+    function mailtoLink(name, address, note) {
+      var subject = encodeURIComponent("Can't wait for August 21!");
+      var bodyLines = ["Hi Jessica & Stuart,", ""];
+      bodyLines.push("From: " + (name || "(no name given)"));
+      bodyLines.push("Mailing address:", address);
+      if (note) bodyLines.push("", note);
+      var body = encodeURIComponent(bodyLines.join("\n"));
+      return "mailto:stuartmreid@gmail.com?subject=" + subject + "&body=" + body;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('rsvp-name').value.trim();
+      var address = document.getElementById('rsvp-address').value.trim();
+      var note = document.getElementById('rsvp-note').value.trim();
+
+      if (!address) {
+        statusEl.textContent = "We just need a mailing address to send your invitation to.";
+        statusEl.className = 'rsvp-status error';
+        return;
+      }
+
+      window.location.href = mailtoLink(name, address, note);
+      form.hidden = true;
+      introEl.textContent = "Thanks" + (name ? ", " + name : "") + "! Your email app should be opening now — just hit send.";
+    });
+  })();
+</script>
+</body>
+</html>

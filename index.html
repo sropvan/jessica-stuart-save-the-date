@@ -15,6 +15,7 @@
     --ink-muted: #6B6153;
     --green: #3C6B4A;
     --purple: #6B4FB3;
+    --gold: #C79A53;
     --line: #DED1AE;
   }
 
@@ -26,6 +27,7 @@
       --ink-muted: #B6AB95;
       --green: #6FAE82;
       --purple: #B39DDB;
+      --gold: #D9AE6B;
       --line: #3A3122;
     }
   }
@@ -36,6 +38,7 @@
     --ink-muted: #B6AB95;
     --green: #6FAE82;
     --purple: #B39DDB;
+    --gold: #D9AE6B;
     --line: #3A3122;
   }
 
@@ -60,7 +63,9 @@
 
   .card {
     text-align: center;
-    padding: 48px 24px 32px;
+    padding: 36px 22px 32px;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
   }
 
   .heading {
@@ -73,7 +78,7 @@
     margin: 0;
   }
 
-  .lights { width: 100%; height: auto; margin-block: 16px 8px; display: block; }
+  .scene { width: 100%; max-width: 360px; height: auto; margin-block: 12px 6px; display: block; margin-inline: auto; }
 
   .names {
     font-family: 'Mrs Saint Delafield', cursive;
@@ -274,12 +279,6 @@
     color: var(--green);
   }
 
-  footer .charm {
-    width: 34px;
-    height: auto;
-    margin: 20px auto 0;
-    display: block;
-  }
 </style>
 </head>
 <body>
@@ -288,30 +287,7 @@
   <div class="card">
     <p class="heading">Save the Date</p>
 
-    <svg class="lights ink" viewBox="0 0 600 90" fill="none" aria-hidden="true">
-      <path d="M8 48 C 120 20, 200 62, 300 34 C 400 8, 480 50, 592 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="90" y1="33" x2="90" y2="56"/>
-        <rect x="83" y="56" width="14" height="18" rx="6"/>
-        <path d="M86 78 q4 6 8 0"/>
-
-        <line x1="195" y1="49" x2="195" y2="76"/>
-        <rect x="188" y="76" width="14" height="18" rx="6"/>
-        <path d="M191 98 q4 6 8 0"/>
-
-        <line x1="300" y1="35" x2="300" y2="58"/>
-        <rect x="293" y="58" width="14" height="18" rx="6"/>
-        <path d="M296 80 q4 6 8 0"/>
-
-        <line x1="410" y1="24" x2="410" y2="50"/>
-        <rect x="403" y="50" width="14" height="18" rx="6"/>
-        <path d="M406 72 q4 6 8 0"/>
-
-        <line x1="505" y1="36" x2="505" y2="60"/>
-        <rect x="498" y="60" width="14" height="18" rx="6"/>
-        <path d="M501 82 q4 6 8 0"/>
-      </g>
-    </svg>
+    <img class="scene" src="couple-dogs-heart.png" alt="Illustration of Jessica and Stuart walking their two dogs, with an evil-eye heart above them" />
 
     <h1 class="names">Jessica <span class="and">and</span> Stuart</h1>
     <p class="date-script">08.21.2027</p>
@@ -381,12 +357,6 @@
   <footer>
     <p class="thanks">We can't wait to celebrate with you</p>
     <p class="initials">J + S &nbsp;&middot;&nbsp; 08.21.2027</p>
-    <svg class="charm" viewBox="0 0 100 92" aria-hidden="true">
-      <path d="M50 88 C18 64 4 42 4 24 C4 8 17 0 30 0 C39 0 46 5 50 13 C54 5 61 0 70 0 C83 0 96 8 96 24 C96 42 82 64 50 88 Z" fill="#1E3A8A"/>
-      <circle cx="50" cy="30" r="20" fill="#F4F4F2"/>
-      <circle cx="50" cy="30" r="14" fill="#3FA9D6"/>
-      <circle cx="50" cy="30" r="6" fill="#0B1220"/>
-    </svg>
   </footer>
 
 </div>
